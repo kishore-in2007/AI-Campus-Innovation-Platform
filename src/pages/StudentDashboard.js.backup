@@ -1,0 +1,286 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import "./StudentDashboard.css";
+
+function StudentDashboard() {
+  const navigate = useNavigate();
+
+  const [projectFile, setProjectFile] = useState(null);
+  const [projectDesc, setProjectDesc] = useState("");
+  const [prediction, setPrediction] = useState(null);
+
+  const handleUpload = () => {
+    if (!projectFile || !projectDesc) {
+      alert("Please upload project file and description");
+      return;
+    }
+
+    // Temporary AI prediction (later connect ML model)
+    const mentorMatch = (Math.random() * 20 + 80).toFixed(2);
+    const startupMatch = (Math.random() * 20 + 70).toFixed(2);
+    const investorMatch = (Math.random() * 20 + 60).toFixed(2);
+
+    setPrediction({
+      mentor: mentorMatch,
+      startup: startupMatch,
+      investor: investorMatch,
+    });
+
+    alert("Project uploaded successfully!");
+  };
+
+  return (
+    <div>
+      <Navbar role="student" />
+
+      <div className="page-container">
+        {/* Header */}
+        <div className="dashboard-header">
+          <h1 className="page-title">Student Feed</h1>
+          <button
+            className="profile-btn"
+            onClick={() => navigate("/profile")}
+          >
+            Complete Profile
+          </button>
+        </div>
+
+        <p className="page-subtitle">
+          Share projects, get AI‑powered matches, and build your innovation profile.
+        </p>
+
+        {/* Dynamic Search Bar */}
+        <div className="dynamic-search-container">
+          <div className="search-header">
+            <h3>🔍 Discover Opportunities</h3>
+            <p>Search mentors, projects, and opportunities across the campus network</p>
+          </div>
+          
+          <div className="search-input-group">
+            <div className="search-wrapper">
+              <input
+                type="text"
+                className="search-input"
+                placeholder="Search for mentors, projects, or opportunities..."
+                value={searchQuery}
+                onChange={(e) => handleSearch(e.target.value)}
+                onFocus={() => searchQuery.length >= 2 && setShowSearchResults(true)}
+              />
+              {searchLoading && <div className="search-spinner"></div>}
+            </div>
+            
+            <div className="search-type-filters">
+              {[
+                { value: "all", label: "All", icon: "🌐" },
+                { value: "mentors", label: "Mentors", icon: "👨‍🏫" },
+                { value: "projects", label: "Projects", icon: "🚀" },
+                { value: "opportunities", label: "Opportunities", icon: "💼" }
+              ].map(type => (
+                <button
+                  key={type.value}
+                  className={`search-type-btn ${searchType === type.value ? 'active' : ''}`}
+                  onClick={() => handleSearchTypeChange(type.value)}
+                >
+                  <span className="type-icon">{type.icon}</span>
+                  <span className="type-label">{type.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Autocomplete Suggestions Dropdown */}
+          {showSuggestions && (
+            <div className="suggestions-dropdown">
+              <div className="suggestions-header">
+                <span className="suggestions-title">Registered Users</span>
+                <span className="suggestions-count">{suggestions.length} found</span>
+              </div>
+              <div className="suggestions-list">
+                {suggestions.map((user, index) => (
+                  <div
+                    key={`suggestion-${user.id}-${index}`}
+                    className="suggestion-item"
+                    onClick={() => handleSuggestionClick(user)}
+                  >
+                    <div className="suggestion-avatar">
+                      {user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                    </div>
+                    <div className="suggestion-content">
+                      <div className="suggestion-name">{user.name}</div>
+                      <div className="suggestion-meta">
+                        {user.role && <span className="suggestion-role">{user.role}</span>}
+                        {user.college && <span className="suggestion-college">{user.college}</span>}
+                      </div>
+                    </div>
+                    <div className="suggestion-action">
+                      <span className="suggestion-hint">Click to search</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Search Results Dropdown */}
+          {showSearchResults && (
+            <div className="search-results-dropdown">
+              {searchLoading ? (
+                <div className="search-loading">
+                  <div className="loading-spinner"></div>
+                  <span>Searching...</span>
+                </div>
+              ) : searchResults.length > 0 ? (
+                <div className="search-results-list">
+                  {searchResults.map((result, index) => (
+                    <div
+                      key={`${result.type}-${result.id}-${index}`}
+                      className="search-result-item"
+                      onClick={() => handleResultClick(result)}
+                    >
+                      <div className="result-icon">
+                        {result.type === 'mentor' && '👨‍🏫'}
+                        {result.type === 'project' && '🚀'}
+                        {result.type === 'opportunity' && '💼'}
+                      </div>
+                      <div className="result-content">
+                        <div className="result-title">
+                          {result.type === 'mentor' && result.name}
+                          {result.type === 'project' && result.title}
+                          {result.type === 'opportunity' && result.title}
+                        </div>
+                        <div className="result-meta">
+                          {result.type === 'mentor' && `${result.expertise} • ${result.college}`}
+                          {result.type === 'project' && `by ${result.author} • ${result.tech}`}
+                          {result.type === 'opportunity' && `${result.company} • ${result.type}`}
+                        </div>
+                      </div>
+                      <div className="result-type-badge">
+                        {result.type}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : searchQuery.length >= 2 ? (
+                <div className="search-no-results">
+                  <span>No results found for "{searchQuery}"</span>
+                  <p>Try different keywords or search filters</p>
+                </div>
+              ) : null}
+            </div>
+          )}
+        </div>
+
+        <div className="role-layout">
+          {/* Left column: mini profile */}
+          <aside className="role-column">
+            <div className="card">
+              <h3>My Campus Profile</h3>
+              <p>Keep your headline, skills and college details up to date.</p>
+              <button
+                className="btn"
+                onClick={() => navigate("/profile")}
+              >
+                Edit profile
+              </button>
+            </div>
+
+            <div className="card">
+              <h3>Quick Links</h3>
+              <button
+                className="btn"
+                onClick={() => navigate("/ai")}
+              >
+                Open AI Match
+              </button>
+              <button
+                className="btn"
+                style={{ marginTop: "10px" }}
+                onClick={() => navigate("/portfolio")}
+              >
+                Generate AI Portfolio
+              </button>
+              <button
+                className="btn"
+                style={{ marginTop: "10px" }}
+                onClick={() => navigate("/chat")}
+              >
+                Chat with Mentor
+              </button>
+            </div>
+          </aside>
+
+          {/* Center column: project upload + predictions */}
+          <main className="role-column">
+            <div className="project-upload-card">
+              <h2>Submit Your Project</h2>
+
+              <input
+                type="file"
+                className="file-input"
+                onChange={(e) => setProjectFile(e.target.files[0])}
+              />
+
+              <textarea
+                className="description-input"
+                placeholder="Describe your project idea, technology, problem solved, and innovation..."
+                value={projectDesc}
+                onChange={(e) => setProjectDesc(e.target.value)}
+              ></textarea>
+
+              <button className="upload-btn" onClick={handleUpload}>
+                Upload Project
+              </button>
+            </div>
+
+            <div className="prediction-card">
+              <h2>AI Compatibility Prediction</h2>
+
+              {prediction ? (
+                <div className="prediction-results">
+                  <div className="prediction-box">
+                    <h3>Mentor Match</h3>
+                    <p>{prediction.mentor}%</p>
+                  </div>
+
+                  <div className="prediction-box">
+                    <h3>Startup Match</h3>
+                    <p>{prediction.startup}%</p>
+                  </div>
+
+                  <div className="prediction-box">
+                    <h3>Investor Match</h3>
+                    <p>{prediction.investor}%</p>
+                  </div>
+                </div>
+              ) : (
+                <p className="no-prediction">
+                  Upload a project to see AI predictions.
+                </p>
+              )}
+            </div>
+          </main>
+
+          {/* Right column: suggestions */}
+          <aside className="role-column">
+            <div className="card">
+              <h3>Suggested mentors</h3>
+              <ul>
+                <li>AI & ML faculty</li>
+                <li>Startup incubation cell</li>
+                <li>Alumni founders</li>
+              </ul>
+            </div>
+
+            <div className="card">
+              <h3>Opportunities</h3>
+              <p>Watch for hackathons, cohorts and demo days shared here.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default StudentDashboard;

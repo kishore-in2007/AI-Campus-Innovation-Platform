@@ -1,0 +1,10 @@
+Requirement already satisfied: protobuf in C:\Users\sakth\AppData\Local\Programs\Python\Python313\Lib\site-packages (4.21.12)
+Collecting protobuf
+  Downloading protobuf-7.34.0-cp310-abi3-win_amd64.whl.metadata (595 bytes)
+Downloading protobuf-7.34.0-cp310-abi3-win_amd64.whl (437 kB)
+Installing collected packages: protobuf
+  Attempting uninstall: protobuf
+    Found existing installation: protobuf 4.21.12
+    Uninstalling protobuf-4.21.12:
+      Successfully uninstalled protobuf-4.21.12
+Successfully installed protobuf-7.34.0

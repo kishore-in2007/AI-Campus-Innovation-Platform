@@ -1,0 +1,213 @@
+/* Profile Page Layout */
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: linear-gradient(135deg,#0b1220,#101827);
+  padding: 40px;
+}
+
+.profile-card {
+  width: 600px;
+  background: #0f172a;
+  padding: 35px;
+  border-radius: 14px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #f8fafc;
+}
+
+.profile-card h2 {
+  text-align: center;
+  margin-bottom: 5px;
+  color: #f8fafc;
+}
+
+.subtitle {
+  text-align: center;
+  color: #cbd5e1;
+  margin-bottom: 25px;
+}
+
+.text-muted {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.profile-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+/* Inputs */
+
+.profile-card input,
+.profile-card textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  outline: none;
+  background: #111827;
+  color: #f8fafc;
+  font-size: 14px;
+}
+
+.profile-card textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.profile-textarea {
+  width: 100%;
+  min-height: 140px;
+  background: #111827;
+  color: #f8fafc;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.profile-file {
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 8px;
+  color: #f8fafc;
+}
+
+.profile-file::file-selector-button {
+  background: #22d3ee;
+  color: #0f172a;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-right: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Button */
+
+.profile-card button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #22d3ee;
+  color: #0f172a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.profile-card button:hover {
+  background: #06b6d4;
+}
+
+.network-list {
+  padding-left: 18px;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.network-list li {
+  margin-bottom: 6px;
+}
+
+.skills-section {
+  margin-top: 20px;
+  background: #0b1220;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.skill-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.skill-input input {
+  flex: 1;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills-section h3,
+.skills-section h4 {
+  color: #f8fafc;
+}
+
+.skills-section p,
+.skills-section li {
+  color: #e2e8f0;
+}
+
+.skill-chip {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.remove-skill {
+  cursor: pointer;
+  color: #f87171;
+  font-weight: bold;
+}
+
+.profile-buttons {
+  margin-top: 20px;
+}
+
+.edit-btn,
+.save-btn {
+  width: 100%;
+}
+.role-select{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  margin-bottom:15px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:#111827;
+  color:#f8fafc;
+  font-size:15px;
+}
+
+.role-select:disabled{
+  opacity:0.7;
+}
+
+.profile-card label {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.profile-card input:disabled,
+.profile-card textarea:disabled,
+.role-select:disabled {
+  opacity: 0.75;
+}
+
+.profile-card input::placeholder,
+.profile-card textarea::placeholder {
+  color: #cbd5e1;
+}

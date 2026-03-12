@@ -1,0 +1,282 @@
+/* Student Records Page Styles */
+
+.tab-button {
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  background: #f3f4f6 !important;
+  color: #374151 !important;
+}
+
+.posters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.poster-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.poster-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.poster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.poster-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+  flex: 1;
+}
+
+.poster-category {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  white-space: nowrap;
+}
+
+.poster-description {
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.poster-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.poster-tag {
+  background: #f3f4f6;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.poster-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.poster-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.poster-stat {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.poster-like-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.poster-like-btn:hover {
+  background: #2563eb !important;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.achievement-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.achievement-header {
+  margin-bottom: 16px;
+}
+
+.achievement-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 8px 0;
+}
+
+.achievement-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.achievement-level {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+}
+
+.achievement-type {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  text-transform: capitalize;
+}
+
+.achievement-featured {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: linear-gradient(45deg, #f59e0b, #f59e0b);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.achievement-description {
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.achievement-details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.achievement-org,
+.achievement-date {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 4px 0;
+}
+
+.achievement-points {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 4px 0;
+}
+
+.achievement-share {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.share-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.share-btn.linkedin {
+  background: #0a66c2;
+}
+
+.share-btn.instagram {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.share-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .posters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .poster-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .achievement-badges {
+    flex-wrap: wrap;
+  }
+  
+  .poster-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .poster-stats {
+    justify-content: space-around;
+  }
+}
+
+/* Animation for new content */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.poster-card,
+.achievement-card {
+  animation: slideIn 0.3s ease-out;
+}
